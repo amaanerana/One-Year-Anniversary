@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>For Dua</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--sun:#FFD460;--butter:#FFE08A;--rose:#F7A8C4;--cream:#FFF7E6;--plum:#5E2646;--blush:#FFE3EC;--gold:#E8B730;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:linear-gradient(180deg,var(--blush),var(--cream) 45%,#FFE9A8);color:var(--plum);font:400 17px/1.8 Lora,Georgia,serif;overflow-x:hidden}
+body.lock{overflow:hidden;height:100vh}
+h1,h2,.pf,figcaption{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500}
+section{padding:70px 26px;text-align:center}
+.fade{opacity:0;transform:translateY(16px);transition:opacity 1.3s,transform 1.3s}
+.fade.in{opacity:1;transform:none}
+/* sun and moon */
+.sw{--s:150px;position:relative;width:var(--s);height:var(--s);transition:transform 1.8s cubic-bezier(.6,0,.9,.4)}
+.disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 32%,#FFF6C2,var(--sun) 58%,#F5B941);box-shadow:0 0 calc(var(--s)*.4) calc(var(--s)*.12) rgba(255,212,96,.6);animation:breathe 4s ease-in-out infinite}
+.rays{position:absolute;inset:-75%;border-radius:50%;background:repeating-conic-gradient(rgba(255,224,138,.55) 0 4deg,transparent 4deg 14deg);-webkit-mask:radial-gradient(circle,transparent 27%,#000 30%,transparent 66%);mask:radial-gradient(circle,transparent 27%,#000 30%,transparent 66%);animation:spin 50s linear infinite}
+.orbit{position:absolute;inset:-34%;animation:spin 16s linear infinite}
+.moon{position:absolute;top:0;left:calc(50% - max(5px,var(--s)*.06));width:max(10px,calc(var(--s)*.12));height:max(10px,calc(var(--s)*.12));border-radius:50%;background:var(--rose);box-shadow:inset -3px -2px 0 #D97FA4,0 0 14px var(--rose)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes breathe{50%{transform:scale(1.05)}}
+/* cover */
+#cover{position:fixed;inset:0;z-index:50;overflow:hidden;background:linear-gradient(180deg,#3B1D3A,#9A4574 60%,var(--rose));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:60px;color:var(--cream);text-align:center;cursor:pointer;transition:opacity 1.2s,visibility 1.2s}
+#cover h1{font-size:36px;line-height:1.2;padding:0 24px}
+#cover p{font-size:16px;opacity:.85}
+.ct{transition:opacity .6s}
+#cover.rise .sw{transform:scale(26)}
+#cover.rise .ct{opacity:0}
+#cover.gone{opacity:0;visibility:hidden}
+.tw{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--butter);animation:tw 3.5s infinite}
+@keyframes tw{50%{opacity:.1}}
+#mini{--s:30px;position:fixed;top:calc(18px + env(safe-area-inset-top,0px));right:26px;z-index:20;pointer-events:none;opacity:.9}
+/* content */
+.arch{width:230px;height:290px;margin:0 auto 28px;border-radius:115px 115px 20px 20px;overflow:hidden;border:6px solid #fff;box-shadow:0 16px 38px rgba(94,38,70,.25)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+h1.big{font-size:44px;line-height:1.1;margin-bottom:10px}
+.count{font-size:15px;opacity:.8}
+.count b{font:600 30px "Playfair Display",serif;color:#C9486F;margin:0 4px}
+figure{max-width:300px;margin:0 auto 54px}
+figure .fr{border-radius:150px 150px 22px 22px;overflow:hidden;border:6px solid #fff;box-shadow:0 14px 34px rgba(94,38,70,.22);cursor:pointer;animation:flt 6s ease-in-out infinite}
+figure:nth-child(even) .fr{animation-delay:-3s}
+figure img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 25%;display:block}
+figcaption{font-size:22px;margin-top:16px}
+@keyframes flt{50%{transform:translateY(-6px)}}
+.sq .fr{border-radius:22px}.sq img{aspect-ratio:auto}
+#sp{padding-top:30px}
+#sp p{max-width:34rem;margin:0 auto;text-align:left;font-size:18px;line-height:1.95}
+#sp em{font-family:"Playfair Display",serif;background:linear-gradient(transparent 62%,rgba(255,212,96,.7) 62%)}
+.orn{font-size:26px;color:var(--gold);margin:0 0 26px}
+.sign{font-size:30px;margin-bottom:6px}
+.btn{font:600 16px Lora,serif;background:var(--sun);color:var(--plum);border:0;border-radius:999px;padding:14px 30px;margin:22px 0;box-shadow:0 5px 0 #D9A94A,0 10px 22px rgba(94,38,70,.2);cursor:pointer}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #D9A94A}
+.joke{max-width:300px;margin:28px auto 8px;background:#fff;padding:9px;border-radius:8px;box-shadow:0 10px 26px rgba(94,38,70,.2)}
+.joke img{width:100%;display:block;border-radius:4px}
+.p{position:fixed;pointer-events:none;z-index:60;animation:fly 1.6s ease-out forwards;font-size:22px}
+@keyframes fly{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.fade{opacity:1;transform:none}}
+</style></head>
+<body class="lock">
+
+<div id="cover"><h1 class="pf ct">you’re the sun.</h1>
+<div class="sw"><div class="rays"></div><div class="orbit"><i class="moon"></i></div><div class="disc"></div></div>
+<p class="pf ct">and I’m still the small moon. tap the sun</p></div>
+
+<div id="mini" class="sw"><div class="orbit"><i class="moon"></i></div><div class="disc" style="box-shadow:0 0 14px 4px rgba(255,212,96,.6)"></div></div>
+
+<section>
+<div class="arch fade"><img src="img/2.jpg" alt="Dua"></div>
+<h1 class="big fade">Happy one year, dodo.</h1>
+<p class="count fade">a whole year, and <b id="d">370</b> days of loving you</p>
+</section>
+
+<section>
+<figure class="fade"><div class="fr"><img src="img/4.jpg" alt=""></div><figcaption>hi ms sunshine</figcaption></figure>
+<figure class="fade"><div class="fr"><img src="img/6.jpg" alt=""></div><figcaption>my polo baby</figcaption></figure>
+<figure class="fade"><div class="fr"><img src="img/3.jpg" alt=""></div><figcaption>absolute diva</figcaption></figure>
+<figure class="fade"><div class="fr"><img src="img/9.jpg" alt=""></div><figcaption>my Turkish drama queen hehe</figcaption></figure>
+<figure class="fade"><div class="fr"><img src="img/7.jpg" alt=""></div><figcaption>that pout</figcaption></figure>
+<figure class="fade"><div class="fr"><img src="img/5.jpg" alt=""></div><figcaption>sleepy mommy</figcaption></figure>
+<figure class="fade"><div class="fr"><img src="img/10.jpg" alt=""></div><figcaption>peace, love and feet</figcaption></figure>
+<figure class="fade sq"><div class="fr"><img src="img/1.jpg" alt=""></div><figcaption>31st December</figcaption></figure>
+</section>
+
+<section id="sp">
+<div class="orn fade">✧</div>
+<p class="fade">Hey there dodo, I know you asked me not to make it again but it was just too special for me not to make na. So here’s a cute website, and a visual representation of the love that I have for my princess, my jaanu ;) We met on December 24th, 2024. Ever since that day, my life has only gotten better and better due to your presence and love in it. You’re such an amazing person to be around, you’re the type of person to walk inside a room and completely fill it with your radiance and glow. You’re my baby girl, and since the day we met, my life has been the greatest :) And if we talk about last year? Since then I have constantly learned how to love, how to be a better person for someone special, and how to give someone the love that they deserve. Dodo, you met me at a time in my life where I was at my absolute lowest, and you brought the life back into me. You didn’t have to do it. It wasn’t your problem to fix. Yet you did it. I’ll never be able to repay you for that. Over the course of this one year, I’ve realised it completely, and very well, that you’re the only girl that I wanna spend the rest of my life with. The girl that I wanna hold my hands with, and go on long walks with. You’re the girl that I wanna grow old with, share laughs with, and also share sorrows with. We’ve had such special moments throughout our journey, and I promise you baby, there will be a lot more in the future, going forward ;) I know we’ve had our ups and downs, thankfully mostly ups, but the downs we had, the misunderstandings, the fallouts, everything, they eventually made us realise that we really are inseparable dodo baby, aren’t we? I don’t want us to remember our bad times forever, but I don’t want us to forget them either. Because they’re proof that at the end of the day, we only find our comfort and love in each other’s presence, and each other’s arms. And even if you do get sad or maybe scared about our bad times, the sad times, I’d like you to remember one thing, <em>What is grief, if not love persevering?</em> Dodo, you were, are and always will be the only person I’ve truly loved and cherished. I don’t want to make this too emotional for you, just something light that you can read and find immense joy with. I love you baby, and I always will. And I promise you, that we’ll spend the rest of our life together, grow together, and be happy together :) I’m proud of you my love, I’ll always be. Mwah</p>
+</section>
+
+<section>
+<div class="orn fade">✧</div>
+<p class="pf sign fade">Happy one year, my duallina.</p>
+<p class="fade">forever your fairy prince, your Cornelius</p>
+<button class="btn" id="love">I love you</button>
+<div class="joke fade"><img src="img/8.jpg" alt=""></div>
+<p class="pf fade" style="font-size:18px">(a life without you. obviously a joke.)</p>
+</section>
+
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function burst(x,y,n){const c=['\u2727','\u2665','\u2726'];for(let i=0;i<n;i++){const e=document.createElement('span');e.className='p';e.textContent=c[i%3];e.style.left=x+'px';e.style.top=y+'px';
+e.style.setProperty('--x',(Math.random()*240-120)+'px');e.style.setProperty('--y',(Math.random()*-260-30)+'px');e.style.setProperty('--r',(Math.random()*120-60)+'deg');
+e.style.color=i%2?'#F7A8C4':'#E8B730';document.body.appendChild(e);setTimeout(()=>e.remove(),1700)}}
+for(let i=0;i<45;i++){const t=document.createElement('i');t.className='tw';t.style.left=Math.random()*100+'%';t.style.top=Math.random()*100+'%';t.style.animationDelay=Math.random()*3+'s';$('#cover').appendChild(t)}
+$('#cover').onclick=()=>{const c=$('#cover');if(c.classList.contains('rise'))return;c.classList.add('rise');
+setTimeout(()=>{c.classList.add('gone');document.body.classList.remove('lock');scrollTo(0,0)},1600)};
+$('#d').textContent=Math.max(Math.floor((Date.now()-new Date(2025,10,27))/864e5),0);
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+$$('.fade').forEach(e=>io.observe(e));
+$$('.fr').forEach(p=>p.onclick=e=>burst(e.clientX,e.clientY,7));
+$('#love').onclick=()=>{for(let k=0;k<4;k++)setTimeout(()=>burst(innerWidth*(.2+k*.2),innerHeight*.7,12),k*220)};
+</script></body></html>
